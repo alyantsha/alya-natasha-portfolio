@@ -1,57 +1,34 @@
-# Personal Developer Portfolio
+# Nur Alya Natasha Portfolio
 
-Welcome to my personal developer portfolio repository!
+A responsive professional portfolio built with React, TypeScript, and Vite.
 
-This project showcases my professional background, technical skills, educational qualifications, work experience, and software development projects.
+## Local development
 
-## About the Project
-
-The Personal Developer Portfolio is designed to establish my professional online presence and provide a central platform to showcase my journey as a Software Developer.
-
-## Built With
-
-- HTML5
-- CSS3
-- JavaScript
-
-## Features
-
-- Professional introduction and profile
-- About Me section
-- Technical Skills showcase
-- Featured Software Development Projects
-- Work Experience and Education
-- Downloadable Resume / CV
-- Contact Information and Social Links
-- Responsive design for desktop, tablet and mobile devices
-
-## Project Structure
-
-```text
-alya-natasha-portfolio/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   └── documents/
-└── README.md
+```bash
+npm install
+npm run dev
 ```
 
-## Getting Started
+## Quality checks
 
-1. Clone the repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` using Live Server.
-4. Explore and customise the portfolio.
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-## Live Demo
+The production build is generated in `dist/`.
 
-Coming Soon!
+## Deployment
 
-## License
+The site deploys to GitHub Pages automatically when changes are pushed to `main`.
 
-This project is licensed under the MIT License.
+- Live site: <https://alyantsha.github.io/alya-natasha-portfolio/>
+- GitHub Actions builds the site and publishes the `dist/` directory.
+- For a local production preview, run `npm run build` followed by `npm run preview`.
+
+## Assets
+
+- Resume: `public/resume/Nur_Alya_Natasha_Resume.pdf`
+- Profile photo: `public/profile/profile.jpg`
+- Project previews: `public/project-images/<project>/`
