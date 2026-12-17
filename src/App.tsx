@@ -116,9 +116,6 @@ function App() {
   return (
     <div className="portfolio">
       <header className="topbar">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Go to home">
-          <span>AN</span>
-        </a>
         <button
           className="menu-button"
           type="button"
