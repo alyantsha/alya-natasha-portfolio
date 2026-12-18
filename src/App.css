@@ -433,7 +433,6 @@
 }
 
 .project-content {
-  min-height: 340px;
   padding: 26px;
 }
 
@@ -1033,7 +1032,6 @@ footer a {
   }
 
   .project-content {
-    min-height: 520px;
     padding: 22px;
   }
 
