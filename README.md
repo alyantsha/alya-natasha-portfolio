@@ -28,10 +28,13 @@ The production build is generated in `dist/`.
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` runs lint and builds the site for the repository’s GitHub Pages path. Once GitHub Pages is enabled with **GitHub Actions** as the source, pushes to `main` deploy the `dist/` directory.
+The Netlify build settings are in `netlify.toml`. To publish the site:
 
-- Deployment target: <https://alyantsha.github.io/alya-natasha-portfolio/>
-- For a local production preview, run `npm run build` followed by `npm run preview`.
+1. In Netlify, choose **Add new site → Import an existing project** and connect GitHub.
+2. Select `alyantsha/alya-natasha-portfolio` and the `main` branch.
+3. Deploy. Netlify uses `npm run build` and publishes `dist/`; future pushes to `main` deploy automatically.
+
+For a local production preview, run `npm run build` followed by `npm run preview`.
 
 ## Assets
 
