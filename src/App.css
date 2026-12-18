@@ -451,7 +451,6 @@
 }
 
 .project-content > p:not(.project-type) {
-  min-height: 96px;
   margin: 13px 0 20px;
   color: var(--ink-soft);
   font-size: 14px;
