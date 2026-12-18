@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const experience = [
@@ -65,6 +65,16 @@ const projects = [
     fallback: 'WS',
   },
   {
+    title: 'The Price of Free',
+    type: 'Education Awareness Website',
+    description:
+      'An educational experience about how online activity trains AI, builds digital footprints and affects privacy and fairness, featuring an interactive “Would You Trade It?” game.',
+    stack: ['AI Awareness', 'Digital Privacy', 'Interactive Learning'],
+    image: `${import.meta.env.BASE_URL}project-images/price-of-free/landingpage.png`,
+    fallback: 'PF',
+    link: 'https://the-price-of-free.vercel.app/',
+  },
+  {
     title: 'JetSetGo',
     type: 'Airline Booking System',
     description:
@@ -82,6 +92,111 @@ const projects = [
     image: `${import.meta.env.BASE_URL}project-images/orderlah/orderlah.png`,
     fallback: 'OL',
     demoLink: 'https://drive.google.com/file/d/1kmsDAAexQfdAWxtCp0YWxSfRwg3gI5c7/view',
+  },
+]
+
+type ActivitySlide = {
+  title: string
+  type: string
+  description: string
+  image?: string
+  imageAlt?: string
+  imageFit?: 'contain'
+  videoId?: string
+  videoTitle?: string
+}
+
+const activities: ActivitySlide[] = [
+  {
+    title: 'Smart Apple Sorting System',
+    type: 'IoT Mini Project · January 2025',
+    description: 'A team IoT mini project featuring a smart apple sorting system. Watch the project demo.',
+    videoId: 'NnIqTlR7lKY',
+    videoTitle: 'IoT Project: Smart Apple Sorting System by Group Apple',
+  },
+  {
+    title: 'Diploma Convocation',
+    type: 'Diploma · Vice-Chancellor’s Award',
+    description: 'Celebrated my Diploma of Computer Science convocation and receiving the Vice-Chancellor’s Award.',
+    image: `${import.meta.env.BASE_URL}activities/academic/convo.JPG`,
+    imageAlt: 'At my diploma convocation with my award certificate',
+    imageFit: 'contain',
+  },
+  {
+    title: 'WomenShield FYP Presentation',
+    type: 'Final Year Project · WomenShield',
+    description: 'Presented WomenShield, my final-year project: a crowdsourcing platform supporting women facing domestic violence.',
+    image: `${import.meta.env.BASE_URL}activities/academic/fyp.jpg`,
+    imageAlt: 'Presenting my WomenShield final-year project',
+    imageFit: 'contain',
+  },
+  {
+    title: 'Internship Journey Presentation',
+    type: 'Internship · Presentation',
+    description: 'A moment with my supervisor and fellow interns after presenting my internship journey.',
+    image: `${import.meta.env.BASE_URL}activities/academic/intern.jpg`,
+    imageAlt: 'With my supervisor and fellow interns after the internship presentation',
+    imageFit: 'contain',
+  },
+  {
+    title: 'Dean’s List · Semester 3',
+    type: 'Academic Achievement · Dean’s List',
+    description: 'Received my Dean’s List certificate for Semester 3.',
+    image: `${import.meta.env.BASE_URL}activities/academic/sem3.JPG`,
+    imageAlt: 'Holding my Dean’s List certificate for Semester 3',
+    imageFit: 'contain',
+  },
+  {
+    title: 'Dean’s List · Semester 4',
+    type: 'Academic Achievement · Dean’s List',
+    description: 'Received my Dean’s List certificate for Semester 4.',
+    image: `${import.meta.env.BASE_URL}activities/academic/sem4.jpg`,
+    imageAlt: 'Holding my Dean’s List certificate for Semester 4',
+    imageFit: 'contain',
+  },
+  {
+    title: 'Dean’s List · Semester 5',
+    type: 'Academic Achievement · Dean’s List',
+    description: 'Received my Dean’s List certificate for Semester 5.',
+    image: `${import.meta.env.BASE_URL}activities/academic/sem5.JPG`,
+    imageAlt: 'Holding my Dean’s List certificate for Semester 5',
+    imageFit: 'contain',
+  },
+  {
+    title: 'Dean’s List · Semester 6',
+    type: 'Academic Achievement · Dean’s List',
+    description: 'Received my Dean’s List certificate for Semester 6.',
+    image: `${import.meta.env.BASE_URL}activities/academic/sem6.jpg`,
+    imageAlt: 'Holding my Dean’s List certificate for Semester 6',
+    imageFit: 'contain',
+  },
+  {
+    title: 'SULAM AI Ethics Awareness Exhibition',
+    type: 'Community Project · Treasurer',
+    description: 'Supported the SULAM AI Ethics Awareness KIT Exhibition as treasurer.',
+    image: `${import.meta.env.BASE_URL}activities/academic/sulam.JPG`,
+    imageAlt: 'SULAM AI Ethics Awareness Exhibition team',
+  },
+  {
+    title: 'Leadership Development Facilitator',
+    type: 'Volunteer · 2025',
+    description: 'Volunteered as a facilitator for Leadership Development Sessions for Co-curricular Unit Leaders at SK Puchong Perdana.',
+    image: `${import.meta.env.BASE_URL}activities/fasi/fasilitator.JPG`,
+    imageAlt: 'Facilitator team at a school leadership development programme',
+  },
+  {
+    title: 'SUKOL Hockey',
+    type: 'Sports · Hockey · 2025',
+    description: 'Represented my team as a hockey participant in the SUKOL Program 2025.',
+    image: `${import.meta.env.BASE_URL}activities/saf/hockey.jpg`,
+    imageAlt: 'My hockey team at SUKOL 2025',
+  },
+  {
+    title: 'SUKOL Netball',
+    type: 'Sports · Netball · 2025',
+    description: 'Represented my team as a netball participant in the SUKOL Program 2025.',
+    image: `${import.meta.env.BASE_URL}activities/saf/netball.JPG`,
+    imageAlt: 'My netball team at SUKOL 2025',
   },
 ]
 
@@ -110,8 +225,50 @@ const skillGroups = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0)
+  const [isProjectPlaying, setIsProjectPlaying] = useState(true)
+  const [activeActivityIndex, setActiveActivityIndex] = useState(0)
+  const [isActivityPlaying, setIsActivityPlaying] = useState(true)
 
   const closeMenu = () => setMenuOpen(false)
+  const projectDeck = [
+    {
+      project: projects[(activeProjectIndex - 1 + projects.length) % projects.length],
+      index: (activeProjectIndex - 1 + projects.length) % projects.length,
+      position: 'previous',
+    },
+    { project: projects[activeProjectIndex], index: activeProjectIndex, position: 'active' },
+    {
+      project: projects[(activeProjectIndex + 1) % projects.length],
+      index: (activeProjectIndex + 1) % projects.length,
+      position: 'next',
+    },
+  ]
+  const activeActivity = activities[activeActivityIndex]
+
+  useEffect(() => {
+    if (!isProjectPlaying) return
+
+    const intervalId = window.setInterval(() => {
+      setActiveProjectIndex((index) => (index + 1) % projects.length)
+    }, 8000)
+
+    return () => window.clearInterval(intervalId)
+  }, [activeProjectIndex, isProjectPlaying])
+
+  useEffect(() => {
+    if (!isActivityPlaying) return
+
+    const intervalId = window.setInterval(() => {
+      setActiveActivityIndex((index) => (index + 1) % activities.length)
+    }, 8000)
+
+    return () => window.clearInterval(intervalId)
+  }, [activeActivityIndex, isActivityPlaying])
+
+  const changeActivity = (direction: number) => {
+    setActiveActivityIndex((index) => (index + direction + activities.length) % activities.length)
+  }
 
   return (
     <div className="portfolio">
@@ -131,6 +288,8 @@ function App() {
           <a href="#experience" onClick={closeMenu}>Experience</a>
           <a href="#projects" onClick={closeMenu}>Projects</a>
           <a href="#skills" onClick={closeMenu}>Skills</a>
+          <a href="#education" onClick={closeMenu}>Education</a>
+          <a href="#activities" onClick={closeMenu}>Activities</a>
           <a href="#contact" className="nav-contact" onClick={closeMenu}>Contact</a>
         </nav>
       </header>
@@ -212,42 +371,83 @@ function App() {
               <h2>Featured Projects</h2>
             </div>
           </div>
-          <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <div className="project-visual">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} project preview`}
-                    onError={(event) => {
-                      event.currentTarget.style.display = 'none'
-                      event.currentTarget.nextElementSibling?.classList.add('visible')
-                    }}
-                  />
-                  <div className="project-fallback" aria-hidden="true">
-                    <span>{project.fallback}</span>
-                  </div>
-                </div>
-                <div className="project-content">
-                  <p className="project-type">{project.type}</p>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <div className="tech-list">
-                    {project.stack.map((tech) => <span key={tech}>{tech}</span>)}
-                  </div>
-                  {'link' in project && (
-                    <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
-                      Visit live website <span>↗</span>
-                    </a>
-                  )}
-                  {'demoLink' in project && (
-                    <a className="project-link" href={project.demoLink} target="_blank" rel="noreferrer">
-                      Watch demo video <span>↗</span>
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
+          <div
+            className="project-carousel"
+            role="region"
+            aria-label="Featured projects"
+            aria-roledescription="carousel"
+            onFocusCapture={() => setIsProjectPlaying(false)}
+            onBlurCapture={(event) => {
+              const nextTarget = event.relatedTarget
+              if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                setIsProjectPlaying(true)
+              }
+            }}
+          >
+            <div className="project-stage" aria-live={isProjectPlaying ? 'off' : 'polite'}>
+              {projectDeck.map(({ project, index, position }) => {
+                const isActive = position === 'active'
+
+                return (
+                  <article
+                    className={`project-card project-slide project-slide-${position}`}
+                    key={project.title}
+                    aria-label={project.title}
+                  >
+                    <div className="project-visual">
+                      <img
+                        src={project.image}
+                        alt={isActive ? `${project.title} project preview` : ''}
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none'
+                          event.currentTarget.nextElementSibling?.classList.add('visible')
+                        }}
+                      />
+                      <div className="project-fallback" aria-hidden="true">
+                        <span>{project.fallback}</span>
+                      </div>
+                    </div>
+                    <div className="project-content">
+                      <p className="project-type">{project.type}</p>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <div className="tech-list">
+                        {project.stack.map((tech) => <span key={tech}>{tech}</span>)}
+                      </div>
+                      {'link' in project && (
+                        <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
+                          Visit live website <span>↗</span>
+                        </a>
+                      )}
+                      {'demoLink' in project && (
+                        <a className="project-link" href={project.demoLink} target="_blank" rel="noreferrer">
+                          Watch demo video <span>↗</span>
+                        </a>
+                      )}
+                    </div>
+                    <button
+                      className="project-slide-trigger"
+                      type="button"
+                      aria-label={`View ${project.title}`}
+                      aria-pressed={isActive}
+                      onClick={() => setActiveProjectIndex(index)}
+                    />
+                  </article>
+                )
+              })}
+            </div>
+            <div className="activity-dots project-dots" role="group" aria-label="Choose a featured project">
+              {projects.map((project, index) => (
+                <button
+                  key={project.title}
+                  type="button"
+                  aria-label={`Show ${project.title}`}
+                  aria-pressed={activeProjectIndex === index}
+                  className={activeProjectIndex === index ? 'active' : ''}
+                  onClick={() => setActiveProjectIndex(index)}
+                />
+              ))}
+            </div>
           </div>
         </section>
 
@@ -308,9 +508,84 @@ function App() {
           </div>
         </section>
 
+        <section className="section activities-section" id="activities">
+          <div className="section-heading">
+            <p className="eyebrow">06 · Activities & Presentations</p>
+            <h2>Beyond the screen</h2>
+          </div>
+          <div
+            className="activity-carousel"
+            role="region"
+            aria-label="Activities and presentations"
+            aria-roledescription="carousel"
+            onFocusCapture={() => setIsActivityPlaying(false)}
+          >
+            <div className="activity-copy" aria-live={isActivityPlaying ? 'off' : 'polite'}>
+              <p className="project-type">{activeActivity.type}</p>
+              <h3>{activeActivity.title}</h3>
+              <p>{activeActivity.description}</p>
+            </div>
+            <div className={`activity-media${activeActivity.imageFit === 'contain' ? ' activity-media-contain' : ''}`}>
+              {activeActivity.videoId ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${activeActivity.videoId}?rel=0`}
+                  title={activeActivity.videoTitle ?? activeActivity.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : activeActivity.image ? (
+                <img
+                  src={activeActivity.image}
+                  alt={activeActivity.imageAlt ?? activeActivity.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="activity-placeholder">
+                  <span>{activeActivity.type}</span>
+                  <strong>{activeActivity.title}</strong>
+                </div>
+              )}
+            </div>
+            <div className="activity-navigation">
+              <button type="button" aria-label="Previous activity" onClick={() => changeActivity(-1)}>
+                ←
+              </button>
+              <div className="activity-pagination">
+                <div className="activity-dots" role="group" aria-label="Choose an activity">
+                  {activities.map((activity, index) => (
+                    <button
+                      key={activity.title}
+                      type="button"
+                      aria-label={`Show ${activity.title}`}
+                      aria-pressed={activeActivityIndex === index}
+                      className={activeActivityIndex === index ? 'active' : ''}
+                      onClick={() => setActiveActivityIndex(index)}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="activity-rotation-toggle"
+                  aria-label={isActivityPlaying ? 'Pause automatic slide rotation' : 'Resume automatic slide rotation'}
+                  aria-pressed={isActivityPlaying}
+                  onClick={() => setIsActivityPlaying((playing) => !playing)}
+                >
+                  {isActivityPlaying ? 'Pause' : 'Play'}
+                </button>
+              </div>
+              <button type="button" aria-label="Next activity" onClick={() => changeActivity(1)}>
+                →
+              </button>
+            </div>
+          </div>
+        </section>
+
         <section className="contact-section" id="contact">
           <div>
-            <p className="eyebrow">06 · Contact</p>
+            <p className="eyebrow">07 · Contact</p>
             <h2>Let’s build something meaningful.</h2>
           </div>
           <div className="contact-actions">

@@ -30,5 +30,6 @@ The site deploys to GitHub Pages automatically when changes are pushed to `main`
 ## Assets
 
 - Resume: `public/resume/Nur_Alya_Natasha_Resume.pdf`
-- Profile photo: `public/profile/profile.jpg`
+- Profile images: `public/profile/`
 - Project previews: `public/project-images/<project>/`
+- Activity photos: `public/activities/`
